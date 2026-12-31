@@ -2,14 +2,14 @@ import { $, count, el, number } from '../shared/page';
 import { analyse, type Repeat, type Request } from './log';
 import example from './petclinic.log?raw';
 
-/** The framed page is as tall as its content, so that there is only one scroll bar. */
+/** The framed page is as tall as its content, so that there is only one scroll bar. It doesn't shrink while the report loads. */
 const frame = $<HTMLIFrameElement>('#report');
 let watching: ResizeObserver | undefined;
 function fit() {
   const root = frame.contentDocument?.getElementById('root');
   if (!root) return;
   watching?.disconnect();
-  watching = new ResizeObserver(() => { frame.style.height = `${Math.ceil(root.getBoundingClientRect().height)}px`; });
+  watching = new ResizeObserver(() => { frame.style.height = `${Math.max(900, Math.ceil(root.getBoundingClientRect().height))}px`; });
   watching.observe(root);
 }
 frame.addEventListener('load', fit);
