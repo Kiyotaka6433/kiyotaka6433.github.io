@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    <title>backedby: does the source really say that?</title>
+    <meta name="description" content="Check every sentence of a text against its source, in your browser, and see the exact quote behind each one." />
+    <link rel="canonical" href="https://kiyotaka6433.github.io/demos/backedby/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiyotaka6433.github.io/demos/backedby/" />
+    <meta property="og:title" content="backedby: does the source really say that?" />
+    <meta property="og:description" content="Check every sentence of a text against its source, in your browser, and see the exact quote behind each one." />
+    <meta property="og:image" content="https://kiyotaka6433.github.io/images/backedby.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/shared/site.css" />
+    <link rel="stylesheet" href="/src/demos/demos.css" />
+    <script type="module" src="/src/backedby/page.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <nav class="bar" aria-label="Main">
+      <a class="home" href="/demos/">Live projects</a>
+      <ul>
+        <li><a href="/demos/fetchwise/">fetchwise</a></li>
+        <li><a href="/demos/velocache/">VeloCache</a></li>
+        <li><a href="/demos/backedby/" aria-current="page">backedby</a></li>
+        <li><a href="/">By Aryan Mori</a></li>
+      </ul>
+    </nav>
+    <header class="top">
+      <h1>Does the source really say that?</h1>
+      <p class="lead">
+        backedby takes a text, for example a chatbot’s answer, and checks <b>every sentence</b> against your own files. It
+        shows the exact quote behind a sentence, or tells you that there is none.
+      </p>
+      <div class="links after">
+        <a href="https://github.com/Kiyotaka6433/backedby/tree/main/backedby">Code and results</a>
+        <a href="https://pypi.org/project/backedby/">PyPI</a>
+      </div>
+    </header>
+    <main id="main">
+      <section aria-labelledby="example">
+        <h2 id="example">An answer about algorithms, checked against two notes</h2>
+        <p class="lead">Recorded output of <b>backedby 0.4.0</b> with its default model. Choose a sentence to see why.</p>
+        <div class="checked" id="recorded"></div>
+      </section>
+      <section aria-labelledby="own">
+        <h2 id="own">Check your own text</h2>
+        <p class="lead">
+          This runs a smaller model in your browser. The first check downloads <b>about 100 MB</b>; after that it is kept.
+          Your text isn’t sent anywhere.
+        </p>
+        <div class="two after">
+          <div class="paste"><label for="text">Text to check</label><textarea id="text"></textarea></div>
+          <div class="paste"><label for="source">Your source</label><textarea id="source"></textarea></div>
+        </div>
+        <div class="row">
+          <button class="button" type="button" id="check">Download the model and check</button>
+          <p class="soft small" id="state" role="status"></p>
+        </div>
+        <progress id="progress" max="1" value="0" aria-label="Download" hidden></progress>
+        <div class="checked" id="own-result" hidden></div>
+        <ul class="notes after">
+          <li>The small model misses a lot. On 450 labelled pairs from SciFact it accepted 42 sentences, and all 42 were right, but it found only 19% of the true ones.</li>
+          <li>On 600 pairs from VitaminC, made to mislead with small changes, 135 of the 146 it accepted were right.</li>
+          <li>So believe “Backed”, and look at the rest yourself. English only.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="add">
+        <h2 id="add">Use the full version</h2>
+        <p class="lead">It runs on your computer, reads folders and PDFs, and works offline after the first download.</p>
+        <div class="code"><code>pip install backedby</code><button type="button">Copy</button></div>
+        <div class="code"><code>backedby answer.md notes/</code><button type="button">Copy</button></div>
+        <ul class="notes after">
+          <li>With its default model, 50 of the 51 claims it accepted from 300 SciFact claims were right, after finding the quote by itself among 406. It found 40% of the claims that had support.</li>
+          <li>Also a GitHub Action, a Python package, and an MCP server for assistants.</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="small">
+      <span>Everything here runs in your browser.</span>
+      <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
+    </footer>
+  </body>
+</html>

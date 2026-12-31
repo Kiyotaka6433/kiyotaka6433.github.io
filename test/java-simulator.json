@@ -1,0 +1,44 @@
+[
+  {
+    "name": "many one-offs, small cache",
+    "share": 0.05,
+    "traffic": {
+      "requests": 300000,
+      "catalogue": 50000,
+      "skew": 0.8,
+      "oneOffs": 0.4
+    },
+    "capacity": 26092745,
+    "objects": 158492,
+    "lru": 0.2436,
+    "rule": 0.3678
+  },
+  {
+    "name": "no one-offs, small cache",
+    "share": 0.05,
+    "traffic": {
+      "requests": 300000,
+      "catalogue": 50000,
+      "skew": 0.8,
+      "oneOffs": 0
+    },
+    "capacity": 7413643,
+    "objects": 44685,
+    "lru": 0.329,
+    "rule": 0.4252
+  },
+  {
+    "name": "nearly everything fits",
+    "share": 0.8,
+    "traffic": {
+      "requests": 300000,
+      "catalogue": 50000,
+      "skew": 0.8,
+      "oneOffs": 0
+    },
+    "capacity": 118618290,
+    "objects": 44685,
+    "lru": 0.856,
+    "rule": 0.7333
+  }
+]

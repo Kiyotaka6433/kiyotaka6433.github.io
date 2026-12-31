@@ -1,0 +1,28 @@
+2026-12-31T19:19:43.747 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select o1_0.id,o1_0.address,o1_0.city,o1_0.first_name,o1_0.last_name,o1_0.telephone from owners o1_0 where o1_0.last_name like ? escape '\' fetch first ? rows only
+2026-12-31T19:19:43.904 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select count(o1_0.id) from owners o1_0 where o1_0.last_name like ? escape '\'
+2026-12-31T19:19:44.007 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.032 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.041 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.050 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.058 DEBUG --- [nio-8080-exec-2] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.806 DEBUG --- [nio-8080-exec-7] org.hibernate.SQL  : select o1_0.id,o1_0.address,o1_0.city,o1_0.first_name,o1_0.last_name,o1_0.telephone from owners o1_0 where o1_0.id=?
+2026-12-31T19:19:44.875 DEBUG --- [nio-8080-exec-7] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:44.895 DEBUG --- [nio-8080-exec-7] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 where pt1_0.id=?
+2026-12-31T19:19:44.904 DEBUG --- [nio-8080-exec-7] org.hibernate.SQL  : select v1_0.pet_id,v1_0.id,v1_0.visit_date,v1_0.description from visits v1_0 where v1_0.pet_id=? order by v1_0.visit_date
+2026-12-31T19:19:44.920 DEBUG --- [nio-8080-exec-7] org.hibernate.SQL  : select v1_0.pet_id,v1_0.id,v1_0.visit_date,v1_0.description from visits v1_0 where v1_0.pet_id=? order by v1_0.visit_date
+2026-12-31T19:19:45.632 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.642 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select o1_0.id,o1_0.address,o1_0.city,o1_0.first_name,o1_0.last_name,o1_0.telephone from owners o1_0 where o1_0.id=?
+2026-12-31T19:19:45.648 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select p1_0.owner_id,p1_0.id,p1_0.birth_date,p1_0.name,p1_0.type_id from pets p1_0 where p1_0.owner_id=? order by p1_0.name
+2026-12-31T19:19:45.761 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.764 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.768 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.771 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.775 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:45.778 DEBUG --- [nio-8080-exec-6] org.hibernate.SQL  : select pt1_0.id,pt1_0.name from types pt1_0 order by pt1_0.name
+2026-12-31T19:19:46.530 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select v1_0.id,v1_0.first_name,v1_0.last_name from vets v1_0 offset ? rows fetch first ? rows only
+2026-12-31T19:19:46.539 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select count(v1_0.id) from vets v1_0
+2026-12-31T19:19:46.583 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select s1_0.vet_id,s1_1.id,s1_1.name from vet_specialties s1_0 join specialties s1_1 on s1_1.id=s1_0.specialty_id where s1_0.vet_id=?
+2026-12-31T19:19:46.591 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select s1_0.vet_id,s1_1.id,s1_1.name from vet_specialties s1_0 join specialties s1_1 on s1_1.id=s1_0.specialty_id where s1_0.vet_id=?
+2026-12-31T19:19:46.597 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select s1_0.vet_id,s1_1.id,s1_1.name from vet_specialties s1_0 join specialties s1_1 on s1_1.id=s1_0.specialty_id where s1_0.vet_id=?
+2026-12-31T19:19:46.603 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select s1_0.vet_id,s1_1.id,s1_1.name from vet_specialties s1_0 join specialties s1_1 on s1_1.id=s1_0.specialty_id where s1_0.vet_id=?
+2026-12-31T19:19:46.607 DEBUG --- [nio-8080-exec-4] org.hibernate.SQL  : select s1_0.vet_id,s1_1.id,s1_1.name from vet_specialties s1_0 join specialties s1_1 on s1_1.id=s1_0.specialty_id where s1_0.vet_id=?

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    <title>VeloCache: what should your cache not store?</title>
+    <meta name="description" content="Compare a cache that stores everything with one that chooses, on generated traffic or on your own access log." />
+    <link rel="canonical" href="https://kiyotaka6433.github.io/demos/velocache/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiyotaka6433.github.io/demos/velocache/" />
+    <meta property="og:title" content="VeloCache: what should your cache not store?" />
+    <meta property="og:description" content="Compare a cache that stores everything with one that chooses, on generated traffic or on your own access log." />
+    <meta property="og:image" content="https://kiyotaka6433.github.io/images/velocache.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/shared/site.css" />
+    <link rel="stylesheet" href="/src/demos/demos.css" />
+    <script type="module" src="/src/velocache/page.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <nav class="bar" aria-label="Main">
+      <a class="home" href="/demos/">Live projects</a>
+      <ul>
+        <li><a href="/demos/fetchwise/">fetchwise</a></li>
+        <li><a href="/demos/velocache/" aria-current="page">VeloCache</a></li>
+        <li><a href="/demos/backedby/">backedby</a></li>
+        <li><a href="/">By Aryan Mori</a></li>
+      </ul>
+    </nav>
+    <header class="top">
+      <h1>What should your cache not store?</h1>
+      <p class="lead">
+        Most caches keep every file they fetch, so files that are asked for once push out the ones people want. VeloCache
+        stores a file only when it has been asked for often enough <b>for its size</b>.
+      </p>
+      <div class="links after">
+        <a href="https://github.com/Kiyotaka6433/veloc">Code and results</a>
+        <a href="https://github.com/Kiyotaka6433/veloc/blob/main/docs/when-caching-less-gives-more-hits.md">Article: when caching less gives more hits</a>
+      </div>
+    </header>
+    <main id="main">
+      <section aria-labelledby="compare">
+        <h2 id="compare">Two caches, the same 300,000 requests</h2>
+        <fieldset class="pick after" id="kinds">
+          <legend class="unseen">Kind of traffic</legend>
+          <label><input type="radio" name="kind" value="images" checked /><span>Image site</span></label>
+          <label><input type="radio" name="kind" value="shop" /><span>Shop</span></label>
+          <label><input type="radio" name="kind" value="fits" /><span>Nearly everything fits</span></label>
+        </fieldset>
+        <div class="controls">
+          <label class="slider" for="once"><span>Requests for files nobody asks for again <output id="once-now" for="once">40%</output></span>
+            <input type="range" id="once" min="0" max="70" step="5" value="40" /></label>
+          <label class="slider" for="share"><span>Room in the cache, as a share of all files <output id="share-now" for="share">5%</output></span>
+            <input type="range" id="share" min="0" max="9" step="1" value="2" /></label>
+        </div>
+        <noscript><p class="after">The comparison needs JavaScript. The measured results are further down.</p></noscript>
+        <div id="result" aria-live="polite" class="answer"><p class="big">Running both caches in your browser.</p></div>
+        <div class="chart" id="chart"></div>
+        <div class="scroll" id="numbers"></div>
+        <button class="button quiet after" type="button" id="back" hidden>Back to the generated traffic</button>
+        <p class="small soft measure after">
+          The traffic is generated. The rule is the one from VeloCache, checked against its Java simulator on the same
+          requests: the same hit ratio for storing everything, and within 0.2 points for the rule. The first fifth of the
+          requests fills the caches and isn’t counted in the totals.
+        </p>
+      </section>
+      <section aria-labelledby="own">
+        <h2 id="own">Would it help your site?</h2>
+        <p class="lead">Drop in an nginx or Apache access log. It is read in your browser and sent nowhere.</p>
+        <div class="drop after" id="drop">
+          <p>Lines like <code>"GET /logo.png HTTP/1.1" 200 5120</code>, or simply <code>/logo.png,5120</code>. Up to two million requests.</p>
+          <button class="button" type="button" id="choose">Choose a log file</button>
+          <input type="file" id="file" class="unseen" tabindex="-1" aria-label="Access log" />
+        </div>
+        <p id="problem" role="alert" class="after" hidden></p>
+      </section>
+      <section aria-labelledby="real">
+        <h2 id="real">Measured on real traffic</h2>
+        <p class="lead">Real requests for Wikimedia’s images, through the real proxy, against real Redis.</p>
+        <div class="panel">
+          <dl class="bars">
+            <dt>Redis, LRU</dt><dd><i style="--part: .432"></i>12.8%</dd>
+            <dt>Redis, LFU</dt><dd><i style="--part: .49"></i>14.5%</dd>
+            <dt class="ours">VeloCache, rule</dt><dd><i style="--part: .939"></i>27.8%</dd>
+            <dt class="ours">VeloCache, model</dt><dd><i style="--part: 1"></i>29.6%</dd>
+          </dl>
+        </div>
+        <ul class="notes after">
+          <li>Requests answered from memory once the cache was full: one million requests to warm up, the next 300,000 measured, the mean of two runs. File sizes were scaled to a sixteenth so that the cache fits on a laptop.</li>
+          <li>Starting with an empty cache, the same methods reached 12.7%, 14.4%, 19.3% and 22.6%.</li>
+          <li>The rule wrote to Redis 5% as often as LRU. The share of bytes served from memory stayed at about 5%, so it saves requests, not bandwidth.</li>
+          <li>On a Twitter trace where most objects come back, choosing was not worth it.</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="small">
+      <span>Everything here runs in your browser.</span>
+      <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
+    </footer>
+  </body>
+</html>

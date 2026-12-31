@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    <title>Aryan Mori, Java backend developer</title>
+    <meta name="description" content="Java backend developer and computer science student at Nirma University. Three published projects you can try in the browser, with measured results." />
+    <link rel="canonical" href="https://kiyotaka6433.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiyotaka6433.github.io/" />
+    <meta property="og:title" content="Aryan Mori, Java backend developer" />
+    <meta property="og:description" content="I build backends that do less work. Three published projects you can try in the browser." />
+    <meta property="og:image" content="https://kiyotaka6433.github.io/images/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/shared/site.css" />
+    <link rel="stylesheet" href="/src/portfolio/portfolio.css" />
+    <script type="module" src="/src/portfolio/portfolio.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#projects">Skip to the projects</a>
+    <nav class="bar" aria-label="Main">
+      <a class="home" href="/">Aryan Mori</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://github.com/Kiyotaka6433">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/aryan-mori-5480b8428">LinkedIn</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <h1>I build backends that do less work.</h1>
+      <p class="lead">
+        I’m <b>Aryan Mori</b>, a Java backend developer and third-year computer science student at Nirma University in
+        Ahmedabad. I’m looking for a software engineering internship.
+      </p>
+
+      <figure class="queries">
+        <div class="field" id="field" aria-hidden="true">
+          <canvas></canvas>
+          <p class="saved" id="saved">1,643 queries that never ran</p>
+        </div>
+        <div class="choice">
+          <fieldset class="pick">
+            <legend class="unseen">Show the queries</legend>
+            <label><input type="radio" name="queries" value="before" /><span>Before: 2,098 queries</span></label>
+            <label><input type="radio" name="queries" value="after" checked /><span>With fetchwise: 455</span></label>
+          </fieldset>
+          <figcaption class="small soft">
+            Each line is one database query. This is what 100 requests to a blog API cost, at the average measured over
+            3,000 requests with <a href="/demos/fetchwise/">my project fetchwise</a> and without it.
+          </figcaption>
+        </div>
+      </figure>
+    </header>
+
+    <main>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="intro">
+          <h2 id="projects-title">Three projects, all running here</h2>
+          <p class="lead">Open one and use it. No sign-up, nothing to install, and what you paste stays in your browser.</p>
+        </div>
+
+        <article class="project">
+          <div class="words">
+            <h3>fetchwise</h3>
+            <p class="what">Finds the database queries a Spring Boot page didn’t need, and proves which fix works.</p>
+            <p>
+              A page that lists 20 owners can quietly run 21 queries. fetchwise names the page and the method that cause it,
+              sends the same request again with each fix switched on, and turns down any fix that changes the answer.
+            </p>
+            <ul class="facts">
+              <li><b>78% fewer queries</b> than lazy loading on a REST API, and 43% fewer on Spring PetClinic. Hibernate’s own batch setting reaches 77% and 37%.</li>
+              <li><b>55 to 61% lower</b> median response time on that API, in three runs on PostgreSQL.</li>
+              <li>Published on Maven Central, with more than 140 tests.</li>
+            </ul>
+            <p class="made soft small">Java, Spring Boot, Hibernate, PostgreSQL, React</p>
+            <div class="links">
+              <a href="/demos/fetchwise/">Try fetchwise</a>
+              <a href="https://github.com/Kiyotaka6433/fetchwise">Code and results</a>
+              <a href="https://central.sonatype.com/artifact/io.github.kiyotaka6433/fetchwise-spring-boot-starter">Maven Central</a>
+            </div>
+          </div>
+          <a class="shot" href="/demos/fetchwise/">
+            <img src="/images/fetchwise.webp" width="1200" height="800" loading="lazy" alt="fetchwise’s page after a run of Spring PetClinic: 80 queries in 9 places were not needed" />
+          </a>
+        </article>
+
+        <article class="project">
+          <div class="words">
+            <h3>VeloCache</h3>
+            <p class="what">A cache that stores less, and answers more.</p>
+            <p>
+              Most caches keep everything they fetch. In real Wikimedia traffic, 43% of the requests were for files requested
+              only once, and those push out the files people want. VeloCache sits in front of Redis and decides what is worth storing.
+            </p>
+            <ul class="facts">
+              <li><b>2.2 times the hits</b> of Redis’s usual method, with 5% of its writes. A small trained model adds 1.8 points.</li>
+              <li>My simulator predicted three of the four results to within 0.4 points before the live test ran.</li>
+              <li>It saves requests, not bandwidth, and it doesn’t help when nearly everything fits in the cache.</li>
+            </ul>
+            <p class="made soft small">Java, Spring Boot, Redis, LightGBM, ONNX Runtime, Docker</p>
+            <div class="links">
+              <a href="/demos/velocache/">Try VeloCache</a>
+              <a href="https://github.com/Kiyotaka6433/veloc">Code and results</a>
+            </div>
+          </div>
+          <figure class="panel">
+            <dl class="bars">
+              <dt>Redis, LRU</dt><dd><i style="--part: .432"></i>12.8%</dd>
+              <dt>Redis, LFU</dt><dd><i style="--part: .49"></i>14.5%</dd>
+              <dt class="ours">VeloCache, rule</dt><dd><i style="--part: .939"></i>27.8%</dd>
+              <dt class="ours">VeloCache, model</dt><dd><i style="--part: 1"></i>29.6%</dd>
+            </dl>
+            <figcaption class="small soft">
+              Requests answered from memory. Real Redis with a full cache of 33.6 MB: one million Wikimedia requests to warm up,
+              the next 300,000 measured, the mean of two runs.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="words">
+            <h3>backedby</h3>
+            <p class="what">Checks every sentence of an answer against your own files, and shows the quote.</p>
+            <p>
+              The model that wrote a sentence is a poor judge of it. backedby asks a second one whether the exact quote
+              proves the sentence, and compares numbers and formulas by rule. No proof means it says so.
+            </p>
+            <ul class="facts">
+              <li><b>88 of 89 accepted claims were right</b> on 450 labelled pairs from SciFact. It is strict, so it found 41% of the true ones.</li>
+              <li>On new kinds of text, 86% of what it accepted was right.</li>
+              <li>Published on PyPI: a command, a Python package, a GitHub Action and an MCP server.</li>
+            </ul>
+            <p class="made soft small">Python, PyTorch, DeBERTa, FastAPI, Next.js</p>
+            <div class="links">
+              <a href="/demos/backedby/">Try backedby</a>
+              <a href="https://github.com/Kiyotaka6433/backedby">Code and results</a>
+              <a href="https://pypi.org/project/backedby/">PyPI</a>
+            </div>
+          </div>
+          <figure class="panel proof">
+            <p class="claim">“It works correctly on graphs with negative edge weights.”</p>
+            <p class="verdict">The source says otherwise</p>
+            <blockquote>With negative edge weights the algorithm can return wrong distances, because a vertex is never revisited once its distance is final.</blockquote>
+            <figcaption class="small soft">Real output of backedby 0.4.0. It worked out that “it” is Dijkstra’s algorithm.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section id="open-source" aria-labelledby="open-title">
+        <div class="intro">
+          <h2 id="open-title">Fixes in other people’s projects</h2>
+        </div>
+        <ul class="fixes">
+          <li>
+            <a href="https://github.com/redisson/redisson/pull/7535"><b>Redisson</b></a>
+            <p>A Spring transaction was still committed after a method inside it had failed. Now it is rolled back.</p>
+            <span class="state done">Merged</span>
+          </li>
+          <li>
+            <a href="https://github.com/redisson/redisson/pull/7531"><b>Redisson</b></a>
+            <p>Asynchronous caching stored <code>null</code> even when null values were turned off.</p>
+            <span class="state done">Merged</span>
+          </li>
+          <li>
+            <a href="https://github.com/spring-projects/spring-framework/pull/37949"><b>Spring Framework</b></a>
+            <p>Null values from an asynchronous Caffeine cache came back wrapped instead of as <code>null</code>.</p>
+            <span class="state">In review</span>
+          </li>
+          <li>
+            <a href="https://github.com/spring-projects/spring-kafka/pull/5139"><b>Spring for Apache Kafka</b></a>
+            <p>When a callback failed, whoever waited for the reply was never told.</p>
+            <span class="state">In review</span>
+          </li>
+          <li>
+            <a href="https://github.com/awspring/spring-cloud-aws/pull/1789"><b>Spring Cloud AWS</b></a>
+            <p>A DynamoDB lock was not released when the thread holding it was interrupted.</p>
+            <span class="state">In review</span>
+          </li>
+        </ul>
+        <p class="soft small measure">Redisson is a Java client for Redis with more than 24,000 stars on GitHub.</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="intro"><h2 id="about-title">About me</h2></div>
+        <div class="about">
+          <div>
+            <p class="measure">
+              I like problems where the computer does work nobody asked for: queries for data that is never shown, files stored
+              for nobody, sentences without a source. I measure before and after, and I write down where a project doesn’t help.
+            </p>
+            <h3>Writing</h3>
+            <ul class="writing">
+              <li><a href="https://github.com/Kiyotaka6433/fetchwise/blob/main/docs/the-n-plus-one-fix-that-loads-your-whole-table.md">The N+1 fix that loads your whole table</a></li>
+              <li><a href="https://github.com/Kiyotaka6433/veloc/blob/main/docs/when-caching-less-gives-more-hits.md">When caching less gives more hits</a></li>
+            </ul>
+          </div>
+          <dl class="details">
+            <dt>Education</dt>
+            <dd>B.Tech in Computer Science and Engineering, Nirma University, 2024 to 2028</dd>
+            <dt>Languages</dt>
+            <dd>Java, SQL, Python, C++, TypeScript</dd>
+            <dt>Backend</dt>
+            <dd>Spring Boot, Spring Data JPA, Hibernate, REST APIs, FastAPI</dd>
+            <dt>Data</dt>
+            <dd>PostgreSQL, MySQL, Redis</dd>
+            <dt>Tools</dt>
+            <dd>Docker, Linux, Git, GitHub Actions, JUnit, Gradle</dd>
+            <dt>Practice</dt>
+            <dd>252 problems solved on LeetCode</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="last" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring an intern? I’d like to hear from you.</h2>
+        <div class="buttons">
+          <a class="button" href="https://www.linkedin.com/in/aryan-mori-5480b8428">Message me on LinkedIn</a>
+          <a class="button quiet" href="https://github.com/Kiyotaka6433">See my GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="small">
+      <span>Aryan Mori, Ahmedabad, India</span>
+      <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
+    </footer>
+  </body>
+</html>

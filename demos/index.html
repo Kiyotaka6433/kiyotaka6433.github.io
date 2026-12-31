@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    <title>Live projects: fetchwise, VeloCache and backedby</title>
+    <meta name="description" content="Three developer tools you can use in the browser: find unneeded database queries, see what a cache should store, and check a text against its source." />
+    <link rel="canonical" href="https://kiyotaka6433.github.io/demos/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiyotaka6433.github.io/demos/" />
+    <meta property="og:title" content="Live projects: fetchwise, VeloCache and backedby" />
+    <meta property="og:description" content="Three developer tools you can use in the browser: find unneeded database queries, see what a cache should store, and check a text against its source." />
+    <meta property="og:image" content="https://kiyotaka6433.github.io/images/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/shared/site.css" />
+    <link rel="stylesheet" href="/src/demos/demos.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <nav class="bar" aria-label="Main">
+      <a class="home" href="/demos/" aria-current="page">Live projects</a>
+      <ul>
+        <li><a href="/demos/fetchwise/">fetchwise</a></li>
+        <li><a href="/demos/velocache/">VeloCache</a></li>
+        <li><a href="/demos/backedby/">backedby</a></li>
+        <li><a href="/">By Aryan Mori</a></li>
+      </ul>
+    </nav>
+    <header class="top">
+      <h1>Three tools, ready to use</h1>
+      <p class="lead">
+        Try each one on the example, then on something of your own. There is no sign-up and no server behind it: what you
+        paste <b>stays in your browser</b>.
+      </p>
+    </header>
+    <main id="main">
+      <div class="tools" style="padding: 0 var(--gutter) clamp(64px, 9vw, 112px)">
+        <a class="tool" href="/demos/fetchwise/">
+          <div>
+            <h2>fetchwise</h2>
+            <p>Which database queries did your page not need? Try the fixes on a recorded run, or paste your own Hibernate log.</p>
+            <span class="open">Open fetchwise</span>
+          </div>
+          <img src="/images/fetchwise.webp" width="1200" height="800" alt="fetchwise’s page with a run of Spring PetClinic" />
+        </a>
+        <a class="tool" href="/demos/velocache/">
+          <div>
+            <h2>VeloCache</h2>
+            <p>What should your cache not store? Change the traffic and the cache size, or drop in your own access log.</p>
+            <span class="open">Open VeloCache</span>
+          </div>
+          <img src="/images/velocache.webp" width="1200" height="800" alt="The hit ratio of two caches over 300,000 requests" />
+        </a>
+        <a class="tool" href="/demos/backedby/">
+          <div>
+            <h2>backedby</h2>
+            <p>Does the source really say that? Click through a checked answer, or check your own text against your own notes.</p>
+            <span class="open">Open backedby</span>
+          </div>
+          <img src="/images/backedby.webp" width="1200" height="800" alt="An answer about algorithms with four sentences marked as not backed by the notes" />
+        </a>
+      </div>
+    </main>
+    <footer class="small">
+      <span>Everything here runs in your browser.</span>
+      <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
+    </footer>
+  </body>
+</html>

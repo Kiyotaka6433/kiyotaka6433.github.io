@@ -1,0 +1,72 @@
+[
+  {
+    "text": "Dijkstra's algorithm was published in 1956.",
+    "readAs": "",
+    "verdict": "unsupported",
+    "score": 0.004,
+    "quote": "Dijkstra's algorithm finds the shortest paths from one vertex to all others in a weighted graph. It was conceived by computer scientist Edsger W. Dijkstra in 1956 and published three years later.",
+    "source": "examples/notes/dijkstra.md:3",
+    "against": true,
+    "note": ""
+  },
+  {
+    "text": "It finds the shortest paths from one vertex to every other vertex.",
+    "readAs": "Dijkstra's algorithm finds the shortest paths from one vertex to every other vertex.",
+    "verdict": "supported",
+    "score": 0.923,
+    "quote": "Dijkstra's algorithm finds the shortest paths from one vertex to all others in a weighted graph.",
+    "source": "examples/notes/dijkstra.md:3",
+    "against": false,
+    "note": ""
+  },
+  {
+    "text": "It works correctly on graphs with negative edge weights.",
+    "readAs": "Dijkstra's algorithm works correctly on graphs with negative edge weights.",
+    "verdict": "unsupported",
+    "score": 0.032,
+    "quote": "With negative edge weights the algorithm can return wrong distances, because a vertex is never revisited once its distance is final.",
+    "source": "examples/notes/dijkstra.md:9",
+    "against": true,
+    "note": ""
+  },
+  {
+    "text": "Bellman-Ford runs in O(VE) time and can handle negative weights.",
+    "readAs": "",
+    "verdict": "supported",
+    "score": 0.998,
+    "quote": "The Bellman-Ford algorithm handles negative weights, at the cost of O(VE) time.",
+    "source": "examples/notes/dijkstra.md:10",
+    "against": false,
+    "note": ""
+  },
+  {
+    "text": "Merge sort is stable and runs in O(n^2) in the worst case.",
+    "readAs": "",
+    "verdict": "unsupported",
+    "score": 0.006,
+    "quote": "Its running time is O(n log n) in the worst case.",
+    "source": "examples/notes/merge-sort.txt:3",
+    "against": false,
+    "note": "the source has a different formula than O(n^2)"
+  },
+  {
+    "text": "It usually needs linear extra memory.",
+    "readAs": "Merge sort usually needs linear extra memory.",
+    "verdict": "supported",
+    "score": 0.935,
+    "quote": "Its running time is O(n log n) in the worst case. Most implementations need O(n) extra memory.",
+    "source": "examples/notes/merge-sort.txt:3",
+    "against": false,
+    "note": "read together with its paragraph"
+  },
+  {
+    "text": "Merge sort was invented by John von Neumann.",
+    "readAs": "",
+    "verdict": "unsupported",
+    "score": 0.002,
+    "quote": "Merge sort is a stable sorting algorithm.",
+    "source": "examples/notes/merge-sort.txt:1",
+    "against": false,
+    "note": ""
+  }
+]

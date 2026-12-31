@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    <title>fetchwise: find the queries your page didn’t need</title>
+    <meta name="description" content="Try fetchwise on a recorded run of Spring PetClinic, or paste your own Hibernate SQL log and see the N+1 queries in it." />
+    <link rel="canonical" href="https://kiyotaka6433.github.io/demos/fetchwise/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiyotaka6433.github.io/demos/fetchwise/" />
+    <meta property="og:title" content="fetchwise: find the queries your page didn’t need" />
+    <meta property="og:description" content="Try fetchwise on a recorded run of Spring PetClinic, or paste your own Hibernate SQL log and see the N+1 queries in it." />
+    <meta property="og:image" content="https://kiyotaka6433.github.io/images/fetchwise.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/shared/site.css" />
+    <link rel="stylesheet" href="/src/demos/demos.css" />
+    <script type="module" src="/src/fetchwise/page.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <nav class="bar" aria-label="Main">
+      <a class="home" href="/demos/">Live projects</a>
+      <ul>
+        <li><a href="/demos/fetchwise/" aria-current="page">fetchwise</a></li>
+        <li><a href="/demos/velocache/">VeloCache</a></li>
+        <li><a href="/demos/backedby/">backedby</a></li>
+        <li><a href="/">By Aryan Mori</a></li>
+      </ul>
+    </nav>
+    <header class="top">
+      <h1>Find the queries your page didn’t need</h1>
+      <p class="lead">
+        fetchwise watches a Spring Boot application and names the page and the method behind each repeated query. Then it
+        sends the same request again with each fix switched on, to see which one works.
+      </p>
+      <div class="links after">
+        <a href="https://github.com/Kiyotaka6433/fetchwise">Code and results</a>
+        <a href="https://central.sonatype.com/artifact/io.github.kiyotaka6433/fetchwise-spring-boot-starter">Maven Central</a>
+      </div>
+    </header>
+    <main id="main">
+      <section aria-labelledby="run">
+        <h2 id="run">Try the fixes on a real run</h2>
+        <p class="lead">
+          This is fetchwise’s own page. I opened 40 pages of <b>Spring PetClinic</b>, the sample application of the Spring
+          team with its data loaded on demand, and saved what fetchwise reported. Press <b>Try the best fix</b>.
+        </p>
+        <iframe class="frame" id="report" src="/demos/fetchwise/report/" title="fetchwise’s page with a recorded run of Spring PetClinic"></iframe>
+      </section>
+      <section aria-labelledby="own">
+        <h2 id="own">Now your own log</h2>
+        <p class="lead">
+          Turn on <code>spring.jpa.show-sql=true</code>, open a page of your application and paste what it prints.
+          The text stays in your browser.
+        </p>
+        <div class="paste after">
+          <label for="log">Hibernate SQL log</label>
+          <textarea class="log" id="log" spellcheck="false" autocomplete="off" aria-describedby="log-note"></textarea>
+          <p class="small soft" id="log-note">Already filled in: the log of four PetClinic pages, recorded without fetchwise.</p>
+        </div>
+        <div class="row">
+          <button class="button" type="button" id="find">Find repeated queries</button>
+          <button class="button quiet" type="button" id="clear">Clear</button>
+        </div>
+        <div id="found" class="after" aria-live="polite"></div>
+        <p class="small soft measure after">
+          A log only shows the SQL. Running inside the application, fetchwise also knows the endpoint, the method and the
+          association, and can test a fix. This check counts a query as repeated when it runs at least three times in one request.
+        </p>
+      </section>
+      <section aria-labelledby="add">
+        <h2 id="add">Add it to your application</h2>
+        <p class="lead">Java 17 or newer, Spring Boot 3.5 or 4, Hibernate. With <code>fetchwise.mode=OBSERVE</code> it only watches.</p>
+        <div class="code"><code>implementation("io.github.kiyotaka6433:fetchwise-spring-boot-starter:0.4.0")</code><button type="button">Copy</button></div>
+        <ul class="notes after">
+          <li>Measured on two applications by other people, with 3,000 requests each: 78% and 43% fewer queries than lazy loading. Hibernate’s batch setting alone reaches 77% and 37%.</li>
+          <li>It counts queries, and turns a fix down when the response changes. Use it where you develop, not in production.</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="small">
+      <span>Everything here runs in your browser.</span>
+      <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
+    </footer>
+  </body>
+</html>
