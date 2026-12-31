@@ -112,7 +112,8 @@ function Findings({ current, run }: { current: Report; run: Run }) {
           onPoint={setPointed} onChoose={chooseTower}
         />
       </Hero>
-      <main>
+      <main aria-label="Findings">
+        <h2 className="unseen">Where they come from</h2>
         <Toolbar view={view} onChange={change} />
         {selected ? (
           <div className="columns">
@@ -139,12 +140,12 @@ function Findings({ current, run }: { current: Report; run: Run }) {
 
 function Hero({ run, children }: { run: Run; children: ReactNode }) {
   return (
-    <header>
+    <header aria-label="Queries">
       <div className="top">
         <span className="brand">fetchwise</span>
         <span className="run">
           <span className={run.playing ? 'status live' : 'status'}>
-            {run.playing ? run.path : 'Recorded run of Spring PetClinic'}
+            {run.playing ? run.path : 'Recorded with Spring PetClinic'}
           </span>
           {run.current ? (
             <button type="button" className="again" onClick={run.toggle}>{run.playing ? 'Skip to the end' : 'Watch it fill up'}</button>

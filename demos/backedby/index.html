@@ -27,7 +27,7 @@
         <li><a href="/demos/fetchwise/">fetchwise</a></li>
         <li><a href="/demos/velocache/">VeloCache</a></li>
         <li><a href="/demos/backedby/" aria-current="page">backedby</a></li>
-        <li><a href="/">By Aryan Mori</a></li>
+        <li class="wide"><a href="/">By Aryan Mori</a></li>
       </ul>
     </nav>
     <header class="top">
@@ -45,6 +45,7 @@
       <section aria-labelledby="example">
         <h2 id="example">An answer about algorithms, checked against two notes</h2>
         <p class="lead">Recorded output of <b>backedby 0.4.0</b> with its default model. Choose a sentence to see why.</p>
+        <noscript><p class="after">Without JavaScript this example can’t be shown. The same output is in the README on GitHub.</p></noscript>
         <div class="checked" id="recorded"></div>
       </section>
       <section aria-labelledby="own">
@@ -66,7 +67,7 @@
         <ul class="notes after">
           <li>The small model misses a lot. On 450 labelled pairs from SciFact it accepted 42 sentences, and all 42 were right, but it found only 19% of the true ones.</li>
           <li>On 600 pairs from VitaminC, made to mislead with small changes, 135 of the 146 it accepted were right.</li>
-          <li>So believe “Backed”, and look at the rest yourself. English only.</li>
+          <li>So believe “Backed”, and look at the rest yourself. English only, and sentences of fewer than four words are skipped.</li>
         </ul>
       </section>
       <section aria-labelledby="add">
@@ -81,7 +82,7 @@
       </section>
     </main>
     <footer class="small">
-      <span>Everything here runs in your browser.</span>
+      <a href="/">Made by Aryan Mori</a>
       <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
     </footer>
   </body>

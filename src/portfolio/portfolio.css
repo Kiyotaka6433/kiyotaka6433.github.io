@@ -1,8 +1,8 @@
-.hero { padding: clamp(36px, 7vw, 88px) var(--gutter) 0; }
+.hero { padding: clamp(32px, 5vw, 60px) var(--gutter) 0; }
 .hero h1 { max-width: 13ch; }
 .hero .lead { margin-top: 24px; }
 
-.queries { margin-top: clamp(36px, 5vw, 64px); }
+.queries { margin-top: clamp(32px, 4vw, 48px); }
 .saved { position: absolute; left: 0; bottom: 0; font-size: clamp(24px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; color: var(--blue); opacity: 0; transition: opacity 0.3s; }
 .saved.on { opacity: 1; transition: opacity 0.7s 1.35s; }
 .choice { display: grid; grid-template-columns: auto minmax(0, 60ch); gap: 16px 32px; align-items: center; margin-top: 24px; }
@@ -52,4 +52,3 @@ section { padding: clamp(80px, 11vw, 144px) var(--gutter) 0; }
   .fixes li { grid-template-columns: minmax(0, 1fr) auto; }
   .fixes p { grid-row: 2; grid-column: 1 / -1; }
 }
-@media (max-width: 400px) { .bars { grid-template-columns: minmax(0, 1fr); gap: 2px; } .bars dt:not(:first-child) { margin-top: 12px; } }

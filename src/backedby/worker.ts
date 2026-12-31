@@ -2,7 +2,7 @@ import { Tokenizer } from '@huggingface/tokenizers';
 import * as ort from 'onnxruntime-web/wasm';
 import engine from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import { check, type Checked, type Judge } from './check';
-import { FILES, judgeWith, MODEL } from './model';
+import { FILES, judgeWith, MODEL, STORE } from './model';
 
 export interface Ask { id: number; text: string; source: string }
 export type Reply =
@@ -12,7 +12,6 @@ export type Reply =
   | { id: number; kind: 'done'; sentences: number }
   | { id: number; kind: 'problem'; problem: string };
 
-const STORE = 'backedby-nli-deberta-v3-xsmall-2a4f614';
 let judge: Promise<Judge> | undefined;
 
 /** Reads a file once; later visits take it from the browser's own storage. */

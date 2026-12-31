@@ -16,6 +16,9 @@ const button = $<HTMLButtonElement>('#check'), state = $('#state'), bar = $<HTML
 text.value = ANSWER;
 source.value = NOTES;
 
+// The name of the store is repeated here because model.ts would bring the tokenizer into the page.
+globalThis.caches?.has('backedby-nli-deberta-v3-xsmall-2a4f614').then(kept => { if (kept && !button.disabled) button.textContent = 'Check'; }, () => undefined);
+
 let worker: Worker | undefined;
 let latest = 0;
 let shown: ReturnType<typeof results> | undefined;
