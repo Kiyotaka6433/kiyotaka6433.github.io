@@ -67,7 +67,7 @@ function show(a: Answer) {
     el('p', 'soft after', [
       own ? `Your log: ${count(a.requests, 'usable request')} for ${count(a.objects, 'file')}${a.lines && a.lines > a.requests ? `, from ${count(a.lines, 'line')}` : ''}. ` : '',
       `The cache holds ${size(a.capacity)}. ${percent(a.once / a.objects)} of the files were asked for only once.`,
-      fewer > 0.005 ? ` Choosing also writes ${Math.round(100 * fewer)}% less often.` : '',
+      fewer > 0.005 ? ` Choosing also writes ${fewer > 0.99 ? 'over 99' : Math.round(100 * fewer)}% less often.` : '',
     ].join('')));
   chart($('#chart'), a);
   $('#numbers').replaceChildren(table(a));

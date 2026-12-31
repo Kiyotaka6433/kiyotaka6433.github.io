@@ -45,16 +45,16 @@
       <section aria-labelledby="run">
         <h2 id="run">Try the fixes on a real run</h2>
         <p class="lead">
-          This is fetchwise’s own page. I opened 40 pages of <b>Spring PetClinic</b>, the sample application of the Spring
-          team with its data loaded on demand, and saved what fetchwise reported. Press <b>Try the best fix</b>.
+          This is fetchwise’s own page, recorded over 40 page views of <b>Spring PetClinic</b>, the sample application of the
+          Spring team, with its data loaded on demand. Press <b>Try the best fix</b>.
         </p>
         <iframe class="frame" id="report" src="/demos/fetchwise/report/" title="fetchwise’s page with a recorded run of Spring PetClinic"></iframe>
       </section>
       <section aria-labelledby="own">
         <h2 id="own">Now your own log</h2>
         <p class="lead">
-          Turn on <code>spring.jpa.show-sql=true</code>, open a page of your application and paste what it prints.
-          The text stays in your browser.
+          Set <code>logging.level.org.hibernate.SQL=debug</code>, open a few pages of your application and paste what it
+          prints. The output of <code>show-sql</code> works too, for one page view at a time. The text stays in your browser.
         </p>
         <div class="paste after">
           <label for="log">Hibernate SQL log</label>
@@ -76,13 +76,13 @@
         <p class="lead">Java 17 or newer, Spring Boot 3.5 or 4, Hibernate. With <code>fetchwise.mode=OBSERVE</code> it only watches.</p>
         <div class="code"><code>implementation("io.github.kiyotaka6433:fetchwise-spring-boot-starter:0.4.0")</code><button type="button">Copy</button></div>
         <ul class="notes after">
-          <li>Measured on two applications by other people, with 3,000 requests each: 78% and 43% fewer queries than lazy loading. Hibernate’s batch setting alone reaches 77% and 37%.</li>
+          <li>Measured on two applications by other people, with 3,000 requests each: 78% and 43% fewer queries than lazy loading. Hibernate’s batch setting alone reaches 77% and 37%, and is just as fast.</li>
           <li>It counts queries, and turns a fix down when the response changes. Use it where you develop, not in production.</li>
         </ul>
       </section>
     </main>
     <footer class="small">
-      <a href="/">Made by Aryan Mori</a>
+      <a href="/">Aryan Mori</a>
       <a href="https://github.com/Kiyotaka6433/kiyotaka6433.github.io">Source of this site</a>
     </footer>
   </body>

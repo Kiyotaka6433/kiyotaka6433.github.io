@@ -2,7 +2,8 @@ import { Tokenizer } from '@huggingface/tokenizers';
 import * as ort from 'onnxruntime-web/wasm';
 import engine from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import { check, type Checked, type Judge } from './check';
-import { FILES, judgeWith, MODEL, STORE } from './model';
+import { FILES, MODEL, STORE } from './files';
+import { judgeWith } from './model';
 
 export interface Ask { id: number; text: string; source: string }
 export type Reply =

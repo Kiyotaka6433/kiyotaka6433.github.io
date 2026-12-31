@@ -1,3 +1,12 @@
+/** What visitors can try first. The small model judges these sentences well. */
+export const TRY = {
+  text: `Redis keeps its data in memory. It was first released in 2012. Redis supports replication between servers. It cannot save its data to disk. By default, Redis evicts the least recently used keys. PostgreSQL is a relational database.`,
+  source: `Redis is an in-memory data store. It was first released in 2009 by Salvatore Sanfilippo. Redis supports replication, and it can save snapshots of its data to disk. By default, Redis does not evict any keys: when the memory is full, writes return an error.
+
+PostgreSQL is an object-relational database system with over 35 years of active development.`,
+};
+
+/** The example of the backedby package. Its recorded output is on the page. */
 export const ANSWER = `Dijkstra's algorithm was published in 1956. It finds the shortest paths from one vertex to every other vertex.
 It works correctly on graphs with negative edge weights. Bellman-Ford runs in O(VE) time and can handle negative weights.
 

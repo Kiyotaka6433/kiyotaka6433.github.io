@@ -11,7 +11,8 @@ export interface Repeat {
   avoidable: number;
 }
 export interface Request { thread: string; time: number | null; statements: Statement[]; repeats: Repeat[] }
-export interface Result { requests: Request[]; statements: number; avoidable: number }
+/** `timed`: the log has threads and times, so requests could be told apart. */
+export interface Result { requests: Request[]; statements: number; avoidable: number; timed: boolean }
 
 /** As many ids as Hibernate loads at once with default_batch_fetch_size=16. */
 const BATCH = 16;
@@ -26,7 +27,8 @@ const MARKED = /(?:\bHibernate:|org\.hibernate\.SQL\s*:?|o\.h\.SQL\s*:?|\bSQL\s+
 /** The start of any other log line: a date, a time or a level. */
 const OTHER = /^\s*(?:\d{4}-\d\d-\d\d|\d\d:\d\d:\d\d|\[|(?:TRACE|DEBUG|INFO|WARN|ERROR)\b)/;
 
-const threadOf = (head: string) => /\[\s*([^\]]*(?:exec|http|nio|thread|task|worker|main|virtual)[^\]]*)\]/i.exec(head)?.[1]?.trim() ?? '';
+/** The last of them: Spring Boot writes the application's name in brackets before the thread. */
+const threadOf = (head: string) => [...head.matchAll(/\[\s*([^\]]*(?:exec|http|nio|thread|task|worker|main|virtual)[^\]]*)\]/gi)].at(-1)?.[1]?.trim() ?? '';
 
 function timeOf(head: string): number | null {
   const m = /(\d\d):(\d\d):(\d\d)[.,](\d{1,3})/.exec(head);
@@ -105,15 +107,34 @@ function repeatsOf(statements: Statement[], known: boolean): Repeat[] {
     .sort((a, b) => b.avoidable - a.avoidable);
 }
 
+/** Without threads and times: a log that is one block of queries over and over is a page that was opened again. */
+function pageLength(statements: Statement[]): number {
+  const n = statements.length;
+  if (statements.every(s => s.shape === statements[0]!.shape)) {
+    return Math.max(1, n);                      // one query, over and over: that is the loop itself
+  }
+  for (let length = 2; length <= n / 2; length++) {
+    if (n % length === 0 && statements.every((s, i) => s.shape === statements[i % length]!.shape)) {
+      return length;
+    }
+  }
+  return n;
+}
+
 export function analyse(log: string): Result {
   const statements = parse(log);
   const requests: Request[] = [];
   const open = new Map<string, Request>();
-  for (const s of statements) {
+  const timed = statements.some(s => s.thread !== '' && s.time !== null);
+  const page = timed ? 0 : pageLength(statements);
+  for (const [at, s] of statements.entries()) {
     const known = s.thread !== '' && s.time !== null;
     const current = open.get(s.thread);
     const last = current?.statements.at(-1);
-    if (current && last && (!known || (last.time !== null && s.time! >= last.time && s.time! - last.time <= PAUSE))) {
+    const together = known
+      ? !!last && last.time !== null && s.time! >= last.time && s.time! - last.time <= PAUSE
+      : timed || at % page !== 0;
+    if (current && together) {
       current.statements.push(s);
     } else {
       const request: Request = { thread: s.thread, time: s.time, statements: [s], repeats: [] };
@@ -126,5 +147,5 @@ export function analyse(log: string): Result {
     r.repeats = repeatsOf(r.statements, r.thread !== '' && r.time !== null);
     avoidable += r.repeats.reduce((sum, x) => sum + x.avoidable, 0);
   }
-  return { requests, statements: statements.length, avoidable };
+  return { requests, statements: statements.length, avoidable, timed };
 }

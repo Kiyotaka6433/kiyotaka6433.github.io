@@ -1,5 +1,6 @@
 import { $, count, number } from '../shared/page';
-import { ANSWER, NOTES } from './example';
+import { TRY } from './example';
+import { WEIGHTS } from './files';
 import recorded from './recorded.json';
 import type { Checked } from './check';
 import { results } from './view';
@@ -13,11 +14,10 @@ example.finish(x => x.textContent!.startsWith('Says otherwise') && x.textContent
 const BYTES = 87_246_587 + 8_656_551 + 384;
 const text = $<HTMLTextAreaElement>('#text'), source = $<HTMLTextAreaElement>('#source');
 const button = $<HTMLButtonElement>('#check'), state = $('#state'), bar = $<HTMLProgressElement>('#progress'), box = $('#own-result');
-text.value = ANSWER;
-source.value = NOTES;
+text.value = TRY.text;
+source.value = TRY.source;
 
-// The name of the store is repeated here because model.ts would bring the tokenizer into the page.
-globalThis.caches?.has('backedby-nli-deberta-v3-xsmall-2a4f614').then(kept => { if (kept && !button.disabled) button.textContent = 'Check'; }, () => undefined);
+globalThis.caches?.match(WEIGHTS).then(kept => { if (kept && !button.disabled) button.textContent = 'Check'; }, () => undefined);
 
 let worker: Worker | undefined;
 let latest = 0;

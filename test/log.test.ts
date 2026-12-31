@@ -34,8 +34,31 @@ describe('other kinds of log', () => {
     const page = ['a', 'b', 'c', 'd', 'e', 'f'].map(t => `Hibernate: select * from ${t} where id=?`).join('\n');
     expect(analyse([page, page, page].join('\n')).avoidable).toBe(0);
   });
+  it('does not blame a small page that was opened three times either', () => {
+    const page = 'Hibernate: select * from owner where id=?\nHibernate: select * from types order by name';
+    const result = analyse([page, page, page].join('\n'));
+    expect(result.avoidable).toBe(0);
+    expect(result.requests).toHaveLength(3);
+  });
+  it('still sees a loop when nothing else was pasted', () => {
+    expect(analyse(Array(20).fill('Hibernate: select * from comment where post_id=?').join('\n')).avoidable).toBe(18);
+  });
+  it('says whether requests could be told apart', () => {
+    expect(analyse('Hibernate: select 1 from a').timed).toBe(false);
+    expect(analyse(recorded).timed).toBe(true);
+  });
+  it('reads the default Spring Boot format, with the application and the thread in brackets', () => {
+    const line = (thread: string, second: string, sql: string) => `2026-12-31T19:19:${second}+05:30 DEBUG 4242 --- [main-app] [${thread}] org.hibernate.SQL                        : ${sql}`;
+    const log = [
+      line('nio-8080-exec-1', '01.000', 'select * from post'), line('nio-8080-exec-2', '01.001', 'select * from post'),
+      ...[2, 3, 4].flatMap(n => [line('nio-8080-exec-1', `01.0${n}0`, 'select * from comment where post_id=?'), line('nio-8080-exec-2', `01.0${n}1`, 'select * from tag where id=1')]),
+    ].join('\n');
+    const { requests } = analyse(log);
+    expect(requests.map(r => r.thread)).toEqual(['nio-8080-exec-1', 'nio-8080-exec-2']);
+    expect(requests.map(r => r.repeats[0]!.table)).toEqual(['comment', 'tag']);
+  });
   it('sees two loops that take turns', () => {
-    const log = Array(4).fill('Hibernate: select * from a where x=?\nHibernate: select * from b where y=?').join('\n');
+    const log = ['Hibernate: select * from c', ...Array(4).fill('Hibernate: select * from a where x=?\nHibernate: select * from b where y=?')].join('\n');
     expect(analyse(log).requests[0]!.repeats.map(r => r.times)).toEqual([4, 4]);
   });
   it('never calls repeated writes an N+1, and ignores other text', () => {

@@ -53,12 +53,6 @@ export class Field {
     this.draw();
   }
 
-  /** Where the lines that stay end, in pixels from the top, for the text that appears below them. */
-  get rest() {
-    const { columns, row } = this.grid;
-    return Math.ceil(this.kept.filter(k => k >= 0).length / columns) * row;
-  }
-
   private draw() {
     const g = this.canvas.getContext('2d')!;
     const { step, columns, row, line } = this.grid;
